@@ -1,0 +1,157 @@
+/* SolarPunk CSS Theme */
+:root {
+    --bg-color-day: #f0f7f4;
+    --text-color-day: #2d4f3c;
+    --primary-color-day: #4caf50;
+    --secondary-color-day: #ffeb3b;
+    --accent-color-day: #8bc34a;
+
+    --bg-color-night: #1a2f23;
+    --text-color-night: #e0f2f1;
+    --primary-color-night: #004d40;
+    --secondary-color-night: #ffca28;
+    --accent-color-night: #00796b;
+
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.day {
+    background-color: var(--bg-color-day);
+    color: var(--text-color-day);
+}
+
+body.night {
+    background-color: var(--bg-color-night);
+    color: var(--text-color-night);
+}
+
+.navbar {
+    transition: background-color 0.5s ease;
+}
+
+body.day .navbar {
+    background-color: var(--primary-color-day) !important;
+}
+
+body.night .navbar {
+    background-color: var(--primary-color-night) !important;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.day .card {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--text-color-day);
+}
+
+body.night .card {
+    background-color: rgba(38, 50, 56, 0.9);
+    color: var(--text-color-night);
+}
+
+.btn-primary {
+    border-radius: 20px;
+    border: none;
+    padding: 10px 20px;
+}
+
+body.day .btn-primary {
+    background-color: var(--accent-color-day);
+    color: white;
+}
+
+body.night .btn-primary {
+    background-color: var(--accent-color-night);
+    color: white;
+}
+
+/* 3D Character Container */
+#canvas-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 200px;
+    height: 200px;
+    z-index: 1000;
+    pointer-events: none; /* Let clicks pass through if needed */
+}
+
+/* Toggle Switch */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+}
+.theme-switch {
+    display: inline-block;
+    height: 34px;
+    position: relative;
+    width: 60px;
+}
+.theme-switch input {
+    display:none;
+}
+.slider {
+    background-color: #ccc;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: .4s;
+}
+.slider:before {
+    background-color: #fff;
+    bottom: 4px;
+    content: "";
+    height: 26px;
+    left: 4px;
+    position: absolute;
+    transition: .4s;
+    width: 26px;
+}
+input:checked + .slider {
+    background-color: var(--primary-color-night);
+}
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+.slider.round {
+    border-radius: 34px;
+}
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Dashboard specific */
+.dashboard-container {
+    padding: 20px;
+}
+
+.ai-recommendation-box {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-style: italic;
+    border-left: 5px solid;
+}
+
+body.day .ai-recommendation-box {
+    background-color: #e8f5e9;
+    border-color: var(--accent-color-day);
+}
+
+body.night .ai-recommendation-box {
+    background-color: #004d40;
+    border-color: var(--secondary-color-night);
+}
