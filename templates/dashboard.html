@@ -1,53 +1,55 @@
 {% extends 'layout.html' %}
 {% block body %}
 
-<div class="container pt-4"> 
+<div class="dashboard-container">
     <div class="row">
-         <div class="col-md-12 pt-4 pb-4">
-            <h3 class="text-center"><strong>Consumo total (real time)</strong></h3>
+         <div class="col-md-12 pt-2 pb-2">
+            <h2 class="text-center">Panel de Control Inteligente EcoSenses</h2>
+            <p class="text-center">Monitoreo energético y automatización sostenible</p>
         </div>
-        <div class="col-md-6 pt-4 pb-4">
-            <h4 class="text-center">Hora vs Corriente</h4>
+
+        <!-- AI Recommendation Section -->
+        <div class="col-md-12">
+            <div class="ai-recommendation-box" id="ai-box">
+                <h5>🤖 EcoSenses AI:</h5>
+                <p id="ai-message">Analizando datos del entorno...</p>
+                <small id="ai-timestamp" class="text-muted"></small>
+            </div>
+        </div>
+
+        <div class="col-md-4 pt-2 pb-2">
+            <h5 class="text-center">Corriente (A)</h5>
             <div class="card"> 
                 <div class="card-body"> 
-                    <canvas id="corriente_total" width="500" height="400"></canvas>
+                    <canvas id="corriente_total" width="400" height="300"></canvas>
                 </div> 
             </div> 
         </div>
-        <div class="col-md-6 pt-4 pb-4">
-            <h4 class="text-center">Hora vs Potencia</h4>
+        <div class="col-md-4 pt-2 pb-2">
+            <h5 class="text-center">Potencia (W)</h5>
             <div class="card"> 
                 <div class="card-body"> 
-                    <canvas id="potencia_total" width="500" height="400"></canvas>
+                    <canvas id="potencia_total" width="400" height="300"></canvas>
                 </div> 
             </div> 
         </div>
-        <div class="col-md-6 pt-4 pb-4">
-            <h4 class="text-center">Hora vs Consumo Kwh</h4>
+        <div class="col-md-4 pt-2 pb-2">
+            <h5 class="text-center">Consumo (kWh)</h5>
             <div class="card"> 
                 <div class="card-body"> 
-                    <canvas id="consumo_total" width="500" height="400"></canvas>
+                    <canvas id="consumo_total" width="400" height="300"></canvas>
                 </div> 
             </div> 
         </div>
-        <div class="col-md-6 pt-4 pb-4">
-            <h4 class="text-center">Acciones</h4>
+
+        <div class="col-md-12 pt-4 pb-4">
+            <h4 class="text-center">Control de Automatización</h4>
             <div class="card"> 
-                <div class="card-body"> 
-                    <div class="col-md-12 py-4 text-center">
-                        <a type="button" class="btn btn-primary" href="/carga1">Carga #1</a>
-                    </div>
-                    <div class="col-md-12 py-4 text-center">
-                        <a type="button" class="btn btn-primary" href="/carga2">Carga #2</a>
-                    </div>
-                    <div class="col-md-12 py-4 text-center">
-                        <a type="button" class="btn btn-primary" href="/dashboard">Consumo total</a>
-                    </div>
-                    <div class="col-md-12 py-4 text-center">
-                        <a type="button" class="btn btn-primary">Registro diario</a>
-                        <a type="button" class="btn btn-primary">Registro semanal</a>
-                        <a type="button" class="btn btn-primary">Registro mensual</a>
-                    </div>
+                <div class="card-body d-flex justify-content-around flex-wrap">
+                    <a type="button" class="btn btn-primary m-2" href="/carga1">🔌 Carga #1</a>
+                    <a type="button" class="btn btn-primary m-2" href="/carga2">🔌 Carga #2</a>
+                    <a type="button" class="btn btn-primary m-2" href="#">📊 Reporte Diario</a>
+                    <a type="button" class="btn btn-primary m-2" href="#">📈 Reporte Semanal</a>
                 </div> 
             </div> 
         </div>
@@ -55,213 +57,102 @@
 </div>
 
 <!--suppress JSUnresolvedLibraryURL -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
-<!-- Corriente -->
 <script>
     Chart.defaults.global.responsive = true;
     Chart.defaults.global.legend.display = false;
 
-    $(document).ready(function () {
-        const config = {
+    // Determine colors based on theme (initial)
+    let isNight = document.body.classList.contains('night');
+    let chartColor = isNight ? 'rgba(255, 255, 255, 0.7)' : 'rgba(0, 0, 0, 0.7)';
+    let gridColor = isNight ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+
+    const commonOptions = {
+        responsive: true,
+        title: { display: false },
+        tooltips: { mode: 'index', intersect: false },
+        hover: { mode: 'nearest', intersect: true },
+        scales: {
+            xAxes: [{
+                display: true,
+                gridLines: { color: gridColor },
+                ticks: { fontColor: chartColor }
+            }],
+            yAxes: [{
+                display: true,
+                gridLines: { color: gridColor },
+                ticks: { fontColor: chartColor }
+            }]
+        },
+        legend: { labels: { fontColor: chartColor } }
+    };
+
+    function createConfig(label, color) {
+        return {
             type: 'line',
             data: {
                 labels: [],
                 datasets: [{
-                    label: "Corriente",
-                    backgroundColor: "rgb(132,186,91,0.2)",
-                    borderColor: "rgb(62,150,81,1)",
+                    label: label,
+                    backgroundColor: color,
+                    borderColor: color.replace('0.2', '1'),
                     data: [],
-                    fill: false,
+                    fill: true,
                 }],
             },
-            options: {
-                responsive: true,
-                title: {
-                    display: true,
-                },
-                tooltips: {
-                    mode: 'index',
-                    intersect: false,
-                },
-                hover: {
-                    mode: 'nearest',
-                    intersect: true
-                },
-                scales: {
-                    xAxes: [{
-                        display: true,
-                        scaleLabel: {
-                            display: true,
-                            labelString: 'Fecha de adquisición'
-                        }
-                    }],
-                    yAxes: [{
-                        display: true,
-                        scaleLabel: {
-                            display: true,
-                            labelString: 'Unidad'
-                        }
-                    }]
-                }
-            }
+            options: commonOptions
         };
+    }
 
-        const context = document.getElementById('corriente_total').getContext('2d');
+    $(document).ready(function () {
+        const configCorriente = createConfig("Corriente", "rgba(132,186,91,0.2)");
+        const configPotencia = createConfig("Potencia", "rgba(255,202,40,0.2)");
+        const configConsumo = createConfig("Consumo kWh", "rgba(76,175,80,0.2)");
 
-        const lineChart = new Chart(context, config);
+        const ctxCorriente = document.getElementById('corriente_total').getContext('2d');
+        const ctxPotencia = document.getElementById('potencia_total').getContext('2d');
+        const ctxConsumo = document.getElementById('consumo_total').getContext('2d');
+
+        const chartCorriente = new Chart(ctxCorriente, configCorriente);
+        const chartPotencia = new Chart(ctxPotencia, configPotencia);
+        const chartConsumo = new Chart(ctxConsumo, configConsumo);
 
         const source = new EventSource("/datos_monitoreo");
 
         source.onmessage = function (event) {
             const data = JSON.parse(event.data);
 
-            if (config.data.labels.length == 5) {
-                config.data.labels.shift();
-                config.data.datasets[0].data.shift();
-            }
-
-            config.data.labels.push(data.fecha_total);
-            config.data.datasets[0].data.push(data.corriente_total);
-            lineChart.update();
-        }
-    });
-</script>
-
-
-<!-- Potencia -->
-<script>
-    $(document).ready(function () {
-        const config = {
-            type: 'line',
-            data: {
-                labels: [],
-                datasets: [{
-                    label: "Potencia",
-                    backgroundColor: "rgb(211,94,96,0.2)",
-                    borderColor: "rgb(204,37,41,1)",
-                    data: [],
-                    fill: false,
-                }],
-            },
-            options: {
-                responsive: true,
-                title: {
-                    display: true,
-                },
-                tooltips: {
-                    mode: 'index',
-                    intersect: false,
-                },
-                hover: {
-                    mode: 'nearest',
-                    intersect: true
-                },
-                scales: {
-                    xAxes: [{
-                        display: true,
-                        scaleLabel: {
-                            display: true,
-                            labelString: 'Fecha de adquisición'
-                        }
-                    }],
-                    yAxes: [{
-                        display: true,
-                        scaleLabel: {
-                            display: true,
-                            labelString: 'Unidad'
-                        }
-                    }]
+            [configCorriente, configPotencia, configConsumo].forEach(conf => {
+                if (conf.data.labels.length == 10) {
+                    conf.data.labels.shift();
+                    conf.data.datasets[0].data.shift();
                 }
-            }
-        };
+                conf.data.labels.push(data.fecha_total);
+            });
 
-        const context = document.getElementById('potencia_total').getContext('2d');
+            configCorriente.data.datasets[0].data.push(data.corriente_total);
+            configPotencia.data.datasets[0].data.push(data.potencia_total);
+            configConsumo.data.datasets[0].data.push(data.consumo_total);
 
-        const lineChart = new Chart(context, config);
-
-        const source = new EventSource("/datos_monitoreo");
-
-        source.onmessage = function (event) {
-            const data = JSON.parse(event.data);
-
-            if (config.data.labels.length == 5) {
-                config.data.labels.shift();
-                config.data.datasets[0].data.shift();
-            }
-
-            config.data.labels.push(data.fecha_total);
-            config.data.datasets[0].data.push(data.potencia_total);
-            lineChart.update();
+            chartCorriente.update();
+            chartPotencia.update();
+            chartConsumo.update();
         }
-    });
-</script>
 
-<!-- Consumo kwh -->
-<script>
-    $(document).ready(function () {
-        const config = {
-            type: 'line',
-            data: {
-                labels: [],
-                datasets: [{
-                    label: "Consumo kwh",
-                    backgroundColor: "rgb(211,94,96,0.2)",
-                    borderColor: "rgb(204,37,41,1)",
-                    data: [],
-                    fill: false,
-                }],
-            },
-            options: {
-                responsive: true,
-                title: {
-                    display: true,
-                },
-                tooltips: {
-                    mode: 'index',
-                    intersect: false,
-                },
-                hover: {
-                    mode: 'nearest',
-                    intersect: true
-                },
-                scales: {
-                    xAxes: [{
-                        display: true,
-                        scaleLabel: {
-                            display: true,
-                            labelString: 'Fecha de adquisición'
-                        }
-                    }],
-                    yAxes: [{
-                        display: true,
-                        scaleLabel: {
-                            display: true,
-                            labelString: 'Unidad'
-                        }
-                    }]
-                }
-            }
-        };
-
-        const context = document.getElementById('consumo_total').getContext('2d');
-
-        const lineChart = new Chart(context, config);
-
-        const source = new EventSource("/datos_monitoreo");
-
-        source.onmessage = function (event) {
-            const data = JSON.parse(event.data);
-
-            if (config.data.labels.length == 5) {
-                config.data.labels.shift();
-                config.data.datasets[0].data.shift();
-            }
-
-            config.data.labels.push(data.fecha_total);
-            config.data.datasets[0].data.push(data.consumo_total);
-            lineChart.update();
+        // Poll for AI recommendations
+        function fetchRecommendation() {
+            fetch('/ai/recommendation')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('ai-message').innerText = data.message;
+                    document.getElementById('ai-timestamp').innerText = new Date(data.timestamp).toLocaleTimeString();
+                })
+                .catch(err => console.error(err));
         }
+
+        fetchRecommendation();
+        setInterval(fetchRecommendation, 10000); // Update every 10 seconds
     });
 </script>
 

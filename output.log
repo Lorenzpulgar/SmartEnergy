@@ -1,0 +1,43 @@
+ * Serving Flask app 'main'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 969-355-207
+127.0.0.1 - - [09/Dec/2025 00:36:09] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:09] "GET /static/css/main.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:09] "GET /static/css/solarpunk.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:09] "GET /static/js/character.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:09] "GET /static/js/solarpunk.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:12] "GET /registro HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:12] "GET /static/css/main.css HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:12] "GET /static/image2.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:12] "GET /static/css/solarpunk.css HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:12] "GET /static/image1.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:12] "GET /static/js/validation.js HTTP/1.1" 404 -
+127.0.0.1 - - [09/Dec/2025 00:36:12] "GET /static/js/solarpunk.js HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:12] "GET /static/js/character.js HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:12] "GET /static/image3.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:13] "POST /registro HTTP/1.1" 302 -
+127.0.0.1 - - [09/Dec/2025 00:36:13] "GET /iniciarsesion HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:13] "GET /static/css/main.css HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:13] "GET /static/js/character.js HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:13] "GET /static/css/solarpunk.css HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:13] "GET /static/js/solarpunk.js HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:14] "POST /iniciarsesion HTTP/1.1" 302 -
+/app/main.py:45: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+  return Usuarios.query.get(int(user_id))
+127.0.0.1 - - [09/Dec/2025 00:36:14] "GET /perfil HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:14] "GET /static/css/solarpunk.css HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:14] "GET /static/js/solarpunk.js HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:14] "GET /static/js/character.js HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:14] "GET /static/css/main.css HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:14] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:14] "GET /static/css/main.css HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:14] "GET /static/css/solarpunk.css HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:14] "GET /static/js/solarpunk.js HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:14] "GET /static/js/character.js HTTP/1.1" 304 -
+127.0.0.1 - - [09/Dec/2025 00:36:15] "GET /ai/recommendation HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2025 00:36:15] "GET /datos_monitoreo HTTP/1.1" 200 -
